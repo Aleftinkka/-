@@ -1,0 +1,82 @@
+﻿<Page x:Class="WpfApp1.Views.OperatorMainPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:viewModels="clr-namespace:WpfApp1.ViewModels"
+      Title="Главная страница оператора"
+      Loaded="Page_Loaded"
+      Unloaded="Page_Unloaded">
+    <Page.DataContext>
+        <viewModels:IssuesViewModel x:Name="IssuesViewModel"/>
+    </Page.DataContext>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Верхняя панель -->
+        <Border Grid.Row="0" 
+                Background="{StaticResource DarkBrush}" 
+                BorderBrush="{StaticResource LightBrush}" 
+                BorderThickness="0,0,0,1">
+            <TextBlock Text="Панель оператора" 
+                       FontSize="20" 
+                       FontWeight="SemiBold" 
+                       HorizontalAlignment="Center"
+                       Margin="10"/>
+        </Border>
+
+        <!-- Контент -->
+        <Grid Grid.Row="1" Margin="20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*"/>
+                <ColumnDefinition Width="5"/>
+                <ColumnDefinition Width="5*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Левая боковая панель с кнопками -->
+            <StackPanel Grid.Column="0" Background="{StaticResource DarkBrush}" Margin="0,0,0,0">
+                <TextBlock Text="Меню" FontSize="18" FontWeight="Bold" Margin="10,10,10,20"/>
+
+                <Button x:Name="IssuesButton" 
+                        Content="Обращения" 
+                        Margin="10,5" 
+                        Height="40"
+                        Background="{Binding HasNewIssues, Converter={StaticResource NewIssueToColorConverter}}"
+                        Click="IssuesButton_Click"/>
+
+                <Button x:Name="NormsButton" 
+                        Content="Нормы выработки" 
+                        Margin="10,5" 
+                        Height="40"
+                        Click="NormsButton_Click"/>
+
+                <Button x:Name="PartsButton" 
+                        Content="Детали" 
+                        Margin="10,5" 
+                        Height="40"
+                        Click="PartsButton_Click"/>
+
+                <Button x:Name="LogoutButton" 
+                        Content="Выйти" 
+                        Margin="10,20,10,10" 
+                        Height="40" 
+                        Background="#FFA12626"
+                        Click="LogoutButton_Click"/>
+            </StackPanel>
+
+            <!-- Разделитель -->
+            <GridSplitter Grid.Column="1" 
+                          HorizontalAlignment="Stretch" 
+                          Background="{StaticResource LightBrush}" 
+                          ShowsPreview="True"/>
+
+            <!-- Правая область содержимого (контейнер для страниц) -->
+            <Frame x:Name="ContentFrame" 
+                   Grid.Column="2" 
+                   NavigationUIVisibility="Hidden"
+                   Background="{StaticResource DarkBrush}"/>
+        </Grid>
+    </Grid>
+</Page>

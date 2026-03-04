@@ -1,0 +1,137 @@
+﻿<Page x:Class="WpfApp1.Views.IssuesPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:viewModels="clr-namespace:WpfApp1.ViewModels"
+      xmlns:diag="clr-namespace:System.Diagnostics;assembly=WindowsBase"
+      Title="IssuesPage"
+      Background="{StaticResource DarkBrush}"
+      MinHeight="900">
+    <Page.DataContext>
+        <viewModels:IssuesViewModel/>
+    </Page.DataContext>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" 
+                   Text="Список обращений" 
+                   FontSize="20" 
+                   FontWeight="Bold" 
+                   Foreground="{StaticResource ForegroundBrush}"
+                   Margin="0,0,0,20"/>
+
+        <TextBlock Grid.Row="0" 
+                   Text="{Binding Issues.Count, StringFormat='Всего: {0}'}" 
+                   FontSize="14" 
+                   Foreground="#A0A0A0"
+                   HorizontalAlignment="Right"
+                   Margin="0,0,0,20"/>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="81*"/>
+                <ColumnDefinition Width="109*"/>
+            </Grid.ColumnDefinitions>
+            <ListView ItemsSource="{Binding Issues}"
+                      Background="Transparent"
+                      BorderThickness="0"
+                      ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                      Visibility="{Binding IsLoading, Converter={StaticResource BoolToVisibilityCollapsedConverter}}" Grid.ColumnSpan="2">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Background="#FF3F3F41" 
+                                Margin="0,0,0,10" 
+                                Padding="15"
+                                CornerRadius="5">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock Grid.Row="0" Grid.Column="0" 
+                                           Text="ID:" 
+                                           Foreground="#A0A0A0" 
+                                           Margin="0,0,10,5"/>
+                                <TextBlock Grid.Row="0" Grid.Column="1" 
+                                           Text="{Binding Id}" 
+                                           Foreground="{StaticResource ForegroundBrush}"
+                                           Margin="0,0,0,5"/>
+
+                                <TextBlock Grid.Row="1" Grid.Column="0" 
+                                           Text="Работник:" 
+                                           Foreground="#A0A0A0" 
+                                           Margin="0,0,10,5"/>
+                                <TextBlock Grid.Row="1" Grid.Column="1" 
+                                           Text="{Binding WorkerName}" 
+                                           Foreground="{StaticResource ForegroundBrush}"
+                                           Margin="0,0,0,5"/>
+
+                                <TextBlock Grid.Row="2" Grid.Column="0" 
+                                           Text="Тип:" 
+                                           Foreground="#A0A0A0" 
+                                           Margin="0,0,10,5"/>
+                                <TextBlock Grid.Row="2" Grid.Column="1" 
+                                           Text="{Binding IssueTypeName}" 
+                                           Foreground="{StaticResource ForegroundBrush}"
+                                           Margin="0,0,0,5"/>
+
+                                <TextBlock Grid.Row="3" Grid.Column="0" 
+                                           Text="Статус:" 
+                                           Foreground="#A0A0A0" 
+                                           Margin="0,0,10,5"/>
+                                <TextBlock Grid.Row="3" Grid.Column="1" 
+                                           Text="{Binding IssueStatusName}" 
+                                           Foreground="{StaticResource ForegroundBrush}"
+                                           Margin="0,0,0,5"/>
+
+                                <TextBlock Grid.Row="4" Grid.Column="0" 
+                                           Text="Описание:" 
+                                           Foreground="#A0A0A0" 
+                                           Margin="0,0,10,0"/>
+                                <TextBlock Grid.Row="4" Grid.Column="1" 
+                                           Text="{Binding Description}" 
+                                           Foreground="{StaticResource ForegroundBrush}"
+                                           TextWrapping="Wrap"/>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+
+            <!-- Индикатор загрузки -->
+            <StackPanel VerticalAlignment="Center" 
+                        HorizontalAlignment="Left"
+                        Visibility="{Binding IsLoading, Converter={StaticResource BoolToVisibilityVisibleConverter}}" Grid.Column="1" Margin="14,0,0,0">
+                <ProgressBar IsIndeterminate="True" 
+                             Height="20" 
+                             Width="200"
+                             Foreground="{StaticResource AccentBrush}"/>
+                <TextBlock Text="Загрузка обращений..." 
+                           Foreground="{StaticResource ForegroundBrush}"
+                           Margin="0,10,0,0"
+                           HorizontalAlignment="Center"/>
+            </StackPanel>
+
+            <!-- Сообщение, если список пуст и загрузка завершена -->
+            <StackPanel VerticalAlignment="Center" 
+                        HorizontalAlignment="Left"
+                        Visibility="{Binding Issues.Count, Converter={StaticResource CountToVisibilityConverter}}" Grid.Column="1" Margin="14,0,0,0">
+                <TextBlock Text="Нет обращений" 
+                           Foreground="{StaticResource ForegroundBrush}"
+                           FontSize="16"
+                           HorizontalAlignment="Center"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Page>
